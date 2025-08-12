@@ -1,0 +1,29 @@
+<p class="p-8 flex flex-col gap-4 border ">
+ @if 
+    (productos.length>0) {
+        <h1 class="text-red-800
+        font-bold">la cantidad de productos es {{productos.length}}
+            y son lo suigiente:</h1> 
+            <ul class="border border-green-500 p-4 flex flex-col gap-4 rounded-xl">
+                @for(product of productos;track product.id){
+                    <li class="bg-red-500 p-3 rounded-xl text-white text-bold">
+                        
+                        @switch (product.categoria)
+                         {
+                            @case ('galleta') {**}
+                            @case ('chocolate') {***}
+                            @case ('gaseosa') {****}
+                         }
+                         {{product.nombre}}- 
+                         {{product.precio}}
+                    
+                    </li>
+                
+                }@empty {
+                    <p>no existen productos</p>
+                }
+</ul>
+} @else {
+    <h2>no existe</h2>
+}
+</p>
